@@ -1,13 +1,68 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>untitled1</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой React App в одном файле</title>
+
+  <!-- Подключаем React и ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Подключаем Babel, чтобы браузер понимал JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+<!-- Обязательный контейнер для React -->
+<div id="root"></div>
+
+<!-- Пишем JSX код прямо здесь, указав type="text/babel" -->
+<script type="text/babel">
+  let favoriteSite = {
+    name: "Google",
+    url: "https://www.google.com/"
+  }
+  let n1 = 1
+  let n2 = 1
+
+  function ColorList() {
+    const colors = ["Червоний", "Синій", "Зелений"];
+
+    return (
+            <ul>
+              {colors.map((color, index) => (
+                      <li key={index}>{color}</li>
+              ))}
+            </ul>
+    );
+  }
+
+  function RenderApp({ name, text }) {
+    return (
+            <>
+              <h1>{name}</h1>
+              <p>{text}</p>
+              <img
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0uUi86YqEaaOQVPARih_cjTnbOyKFKCDzU0wEuNQ502aoI6UMtTWfmGw&s=10"
+                      alt="kiteen"
+              />
+              <p>{favoriteSite.name}</p>
+              <a href={favoriteSite.url}>
+                {favoriteSite.name}
+              </a>
+              <p>{n1 + n2}</p>
+              <ColorList />
+            </>
+    )
+  }
+
+  // Исправлено: ReactDOM с большой буквы и React.StrictMode
+  ReactDOM.createRoot(document.getElementById('root')).render(
+          <React.StrictMode>
+            <RenderApp name={"test"} text={"myaaa"} />
+          </React.StrictMode>
+  );
+</script>
+</body>
 </html>
